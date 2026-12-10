@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Kit Hybrid</title>
+<meta name="claude:search" content="A 20-minute classroom game on exam strategies. Players use a ten-tool kit on a short English reading text (skim, scan, context clues, reference words, true/false/not given) and on a German notice they must mediate into an English message. Styled as a ruled newspaper with condensed uppercase headlines, hard borders and one highlighter-lime accent, topped with a cut-out ransom-note masthead. Also known as a reading comprehension and mediation strategy quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: ruled newspaper grid, hard borders, one highlighter-lime accent; ransom-note masthead as the one bit of mischief */
+  --cream:#EDE6D3; --paper:#F7F2E4; --ink:#1C1B16; --olive:#6E6B34; --clay:#B8603B; --lime:#D2F500;
+  --display:"Barlow Condensed","Avenir Next Condensed","Arial Narrow Bold",sans-serif;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono","Courier New",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;
+  background-image:linear-gradient(rgba(28,27,22,.06) 1px,transparent 1px);background-size:100% 32px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;font-weight:800;letter-spacing:-.01em;line-height:.95;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.mast{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;border-bottom:4px solid var(--ink);padding-bottom:10px}
+.mast h1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px;font-size:clamp(44px,8.5vw,84px);line-height:1;padding:6px 0 4px}
+.mast h1 .gap{display:inline-block;width:18px}
+.rn{font-style:normal;display:inline-block;padding:2px .14em 0;line-height:1.05;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.r0{background:var(--paper);font-family:var(--serif);font-weight:700;text-transform:none;transform:rotate(-3deg)}
+.r1{background:var(--ink);color:var(--paper);font-family:var(--mono);font-weight:700;transform:rotate(2deg) translateY(4px)}
+.r2{background:var(--lime);transform:rotate(-1deg)}
+.r3{background:var(--clay);color:var(--paper);font-family:var(--serif);font-style:italic;font-weight:700;transform:rotate(3deg)}
+.r4{background:var(--cream);font-family:var(--mono);font-weight:700;transform:rotate(-2deg) translateY(-3px)}
+.r5{background:var(--olive);color:var(--paper);transform:rotate(1deg)}
+.r6{background:var(--paper);font-family:var(--serif);font-weight:700;transform:rotate(-2deg)}
+.mast .micro{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.mast .sub{margin:6px 0 0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.clockbox{text-align:right;min-width:150px}
+.clock{font-family:var(--display);font-size:48px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink);margin-bottom:20px}
+.nav>div{padding:8px 10px;border-right:2px solid var(--ink);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.nav>div:last-child{border-right:0}
+.nav>div.on{background:var(--ink);color:var(--paper)}
+.nav>div.done{background:var(--paper)}
+.nav>div.done::after{content:" \2713"}
+.dots{display:flex;gap:4px;margin-top:4px}
+.dots span{width:10px;height:10px;border:2px solid currentColor;display:block}
+.dots span.f{background:currentColor}
+.dots span.c{outline:2px solid var(--lime);outline-offset:1px}
+@media (max-width:640px){.nav>div{font-size:10px;padding:6px}.dots{display:none}.mast{grid-template-columns:1fr}.clockbox{text-align:left}}
+</style>
+<div class="wrap">
+<header class="mast">
+  <div>
+    <div class="micro mono"><span>Year 10</span><span>Prague 50.0755° N 14.4378° E</span><span>Vienna 48.2082° N 16.3738° E</span></div>
+    <h1>Field Kit</h1>
+    <p class="sub">Reading + mediation strategies / 20 minutes</p>
+  </div>
+  <div class="clockbox"><div class="mono">Points</div><div class="clock" id="pts">0</div></div>
+</header>
+<nav class="nav" id="nav" aria-label="Progress"></nav>
+<main id="main"></main>
+<footer class="mono" style="margin:32px 0 8px;border-top:2px solid var(--ink);padding-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <span>Practice texts invented for this lesson</span><span>Fig. 01 — the route, not the map</span>
+</footer>
+</div>
+
+<style>
+.brief-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-bottom:24px}
+.brief-hero h2{font-size:clamp(48px,9vw,104px)}
+.brief-hero p{margin:0 0 12px;max-width:60ch}
+.hl{background:linear-gradient(transparent 52%,var(--lime) 52%,var(--lime) 92%,transparent 92%);padding:0 2px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px;position:relative}
+.deck{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;border-top:2px solid var(--ink);padding-top:6px}
+.deck h3{font-size:30px}
+.bento{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tool{padding:0;display:flex;flex-direction:column}
+.tool .tab{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:4px 10px;color:var(--paper);display:flex;justify-content:space-between}
+.tool.r .tab{background:var(--olive)} .tool.m .tab{background:var(--clay)}
+.tool .body{padding:10px 12px 12px}
+.tool h3{font-size:28px;margin-bottom:6px}
+.tool p{margin:0;font-size:15px;line-height:1.35}
+.go{display:inline-block;background:var(--lime);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 26px;font-family:var(--display);font-size:30px;text-transform:uppercase;font-weight:800}
+.go:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.sticker{position:absolute;right:-6px;top:-14px;transform:rotate(4deg);background:var(--lime);border:2px solid var(--ink);padding:2px 10px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+details.teach{margin-top:26px;border:2px dashed var(--ink);padding:10px 14px;background:rgba(247,242,228,.7)}
+details.teach summary{font-family:var(--mono);font-size:13px;text-transform:uppercase;cursor:pointer}
+details.teach ul{margin:10px 0 0;padding-left:20px;font-size:16px}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.brief-hero{grid-template-columns:1fr}}
+@media (max-width:480px){.bento{grid-template-columns:1fr}}
+</style>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.stage>div:last-child{order:-1}}
+.eyebrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mission{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 8px}
+.q h2{font-size:clamp(34px,5vw,50px);margin-bottom:10px}
+.q .ask{font-size:19px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:10px;text-align:left;background:var(--paper);border:2px solid var(--ink);padding:10px 12px;box-shadow:3px 3px 0 var(--ink);line-height:1.35}
+.opt .k{font-family:var(--display);font-size:26px;font-weight:800;line-height:1}
+.opt:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.opt .why{display:none;grid-column:2;font-family:var(--serif);font-size:15px;font-weight:400;line-height:1.4;margin-top:4px;padding-top:4px;border-top:1px dotted var(--ink)}
+.opt.bad{background:rgba(184,96,59,.25);box-shadow:none}
+.opt.bad .t{text-decoration:line-through;text-decoration-thickness:2px}
+.opt.bad .why,.opt.good .why,.opts.reveal .why{display:block}
+.opt.good{background:var(--lime);box-shadow:none}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tf .opt{grid-template-columns:1fr;text-align:center;font-family:var(--display);font-size:24px;text-transform:uppercase;font-weight:800;padding:10px 6px}
+.stmt{border-left:6px solid var(--clay);padding:6px 12px;margin:0 0 14px;font-size:20px;background:rgba(247,242,228,.6)}
+.fb{margin-top:14px;border:2px solid var(--ink);padding:10px 12px;background:var(--cream);font-size:16px;line-height:1.4;display:none}
+.fb.on{display:block}
+.fb b{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:2px}
+.next{margin-top:14px;display:none;background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:10px 22px;font-family:var(--display);font-size:26px;text-transform:uppercase;font-weight:800;box-shadow:4px 4px 0 var(--olive)}
+.next.on{display:inline-block}
+.toolnote{display:flex;gap:10px;align-items:baseline;margin-bottom:14px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:5px 0}
+.toolnote .n{font-family:var(--display);font-size:34px;font-weight:800;line-height:1}
+.toolnote .line{font-size:14px;line-height:1.3}
+.doc{background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px 20px 14px;position:relative}
+.doc::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:22px;background:rgba(210,245,0,.65);transform:translateX(-50%) rotate(-2deg);border:1px solid rgba(28,27,22,.25)}
+.doc h2{font-size:clamp(34px,4.6vw,52px);border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.doc .folio{display:flex;justify-content:space-between;border-top:2px solid var(--ink);margin-top:10px;padding-top:4px}
+.doc p{margin:0 0 12px;max-width:62ch}
+.pno{font-family:var(--mono);font-size:11px;float:left;margin:4px 8px 0 -2px;border:1px solid var(--ink);padding:0 4px}
+.sent{transition:background .15s}
+.doc.tap .sent{cursor:pointer;border-bottom:1px dotted var(--ink)}
+.doc.tap .sent:hover{background:rgba(210,245,0,.45)}
+.sent.blur{filter:blur(5px);user-select:none}
+.sent.ev{background:var(--lime)}
+.sent.no{background:rgba(184,96,59,.3);text-decoration:line-through}
+.sn{font-family:var(--mono);font-size:10px;vertical-align:super;margin-right:2px;opacity:.7}
+.de{font-size:17px}
+.seg{display:grid;grid-template-columns:30px 1fr;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(28,27,22,.35);padding:8px 4px}
+.seg .n{font-family:var(--mono);font-size:12px;padding-top:3px}
+.seg .r{display:none;grid-column:2;font-family:var(--serif);font-size:15px;line-height:1.4;margin-top:3px;font-style:italic}
+.seg.pick{background:rgba(210,245,0,.55)}
+.seg.pick .t{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.seg.hlx{background:var(--lime)}
+.seg.k-ok{background:var(--lime)}
+.seg.k-miss{background:rgba(210,245,0,.3);outline:2px dashed var(--ink);outline-offset:-2px}
+.seg.k-bad{background:rgba(184,96,59,.3)}
+.seg.k-bad .t{text-decoration:line-through}
+.seg.rev .r{display:block}
+.seg.rev{cursor:default}
+.msg{border:2px solid var(--ink);padding:12px 14px;background:var(--cream);font-size:18px}
+.msg .from{font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-bottom:4px}
+.quote{border:2px solid var(--ink);background:var(--cream);padding:8px 12px;font-size:17px;margin:0 0 12px}
+.quote .mono{display:block;margin-bottom:2px}
+.counter{font-family:var(--display);font-size:30px;font-weight:800;margin:0 0 10px}
+.check{background:var(--lime);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 20px;font-family:var(--display);font-size:24px;text-transform:uppercase;font-weight:800}
+.check:disabled{opacity:.4;box-shadow:none}
+.sprint{display:flex;align-items:center;gap:10px}
+.spbar{flex:1;height:18px;border:2px solid var(--ink);background:var(--paper)}
+.spbar i{display:block;height:100%;width:100%;background:var(--lime)}
+.spbar.late i{background:var(--clay)}
+.sprint b{font-family:var(--display);font-size:34px;font-weight:800;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+
+<style>
+.score-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.sg-a{grid-column:span 5}.sg-b{grid-column:span 7}.sg-c{grid-column:span 12}
+@media (max-width:860px){.sg-a,.sg-b,.sg-c{grid-column:span 12}}
+.big{font-family:var(--display);font-size:clamp(80px,14vw,140px);font-weight:800;line-height:.85}
+.rank{font-family:var(--display);font-size:40px;text-transform:uppercase;font-weight:800;background:var(--lime);display:inline-block;padding:0 8px;margin-top:6px}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kc{border:2px solid var(--ink);border-top:8px solid var(--olive);background:var(--cream);padding:8px 10px;display:grid;gap:4px}
+.kc.m{border-top-color:var(--clay)}
+.kc .nm{font-family:var(--display);font-size:22px;font-weight:800;text-transform:uppercase;line-height:1}
+.dd{display:flex;gap:5px;align-items:center}
+.dd i{width:16px;height:16px;border:2px solid var(--ink);display:block}
+.dd i.f{background:var(--ink)}
+.dd i.h{background:linear-gradient(90deg,var(--ink) 50%,var(--paper) 50%)}
+.dd i.e{background:linear-gradient(135deg,var(--paper) 42%,var(--clay) 42% 58%,var(--paper) 58%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:15px;font-style:italic;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:2px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:12px;text-transform:uppercase;background:var(--ink);color:var(--paper);font-weight:400}
+td:first-child{font-family:var(--mono);font-size:12px;text-transform:uppercase;background:var(--cream)}
+.tw{overflow-x:auto}
+</style>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+const TOOLS={
+ R1:{n:'01',name:'Skim',deck:'r',line:'Title and first sentences only. Get the gist in 20 seconds.'},
+ R2:{n:'02',name:'Scan',deck:'r',line:'Decide what you are hunting (a number, a name, a date), then sweep for it.'},
+ R3:{n:'03',name:'Context clues',deck:'r',line:'Unknown word? Read the sentences around it before you give up.'},
+ R4:{n:'04',name:'Reference',deck:'r',line:'"It", "the same", "this": they point back. Find what they point to.'},
+ R5:{n:'05',name:'Evidence',deck:'r',line:'True, false or not given? Point to the line. No line, no answer.'},
+ M1:{n:'06',name:'Task first',deck:'m',line:'Who is it for? Why? In what form? Answer before you write a word.'},
+ M2:{n:'07',name:'Select',deck:'m',line:'You are not translating. Keep what the reader needs. Cut the rest.'},
+ M3:{n:'08',name:'Own words',deck:'m',line:'Say it the way an English speaker would. Beware false friends.'},
+ M4:{n:'09',name:'Re-shape',deck:'m',line:'Right tone, right order, right form for this reader.'},
+ M5:{n:'10',name:'Check',deck:'m',line:'Nothing copied. Nothing invented. Nothing important missing.'}
+};
+
+const RT={title:'The Night Train Is Back',
+ paras:[[1,2,3],[4,5,6,7],[8,9,10,11,12],[13,14]],
+ s:{
+ 1:'For years, the night train looked like a relic.',
+ 2:'Airlines were cheap, motorways were fast, and railway companies cut sleeper routes one after another.',
+ 3:'Now the carriages are coming back, and they are filling up.',
+ 4:'Part of the reason is flying.',
+ 5:'Many young travellers say they feel uneasy about short flights, and a sleeper lets them reach a new city without losing a day of their holiday.',
+ 6:'“You go to bed in Prague and wake up somewhere else,” says student Lena Hoffmann, 17.',
+ 7:'“The journey becomes part of the holiday instead of a waste of it.”',
+ 8:'But the revival is fragile.',
+ 9:'New carriages are expensive, and only a few factories build them.',
+ 10:'A sleeper berth costs more than a seat, so some operators struggle to cover their costs, even with full trains.',
+ 11:'Critics argue that without public money the routes will not last.',
+ 12:'Supporters reply that roads and airports have always been subsidised, so trains deserve the same.',
+ 13:'For now, passengers keep booking.',
+ 14:'One operator reports that last summer its Prague–Vienna sleeper sold out three weeks in advance, which it says shows that the demand is real, not a fashion.'
+ }};
+
+const GN=[
+ {id:1,keep:true, t:'Der Zug fährt täglich um 21:40 Uhr in Prag ab und erreicht Wien Hauptbahnhof um 06:05 Uhr.',r:'Keep. Maya needs times to plan her evening and her arrival. (Write them the British way: 9.40 pm.)'},
+ {id:2,keep:false,t:'Die NachtLinie wurde vor drei Jahren gegründet und gehört zu einem Familienunternehmen mit Sitz in Linz.',r:'Cut. Company history. Maya cannot do anything with it.'},
+ {id:3,keep:true, t:'Ein Sitzplatz kostet ab 29 Euro, ein Liegewagenplatz ab 59 Euro. Reisende unter 26 Jahren bekommen auf beide Preise 20 Prozent Ermäßigung.',r:'Keep. Prices decide whether she books, and at 16 she gets the discount.'},
+ {id:4,keep:false,t:'Unser Geschäftsführer sagt: „Wir wollen, dass Reisen wieder langsamer und schöner wird.“',r:'Cut. A quotation is opinion, not information.'},
+ {id:5,keep:true, t:'Tickets gibt es nur online oder in der App; im Sommer sind die Plätze oft schon Wochen im Voraus ausgebucht.',r:'Keep. Tells her where to book and that she should not wait.'},
+ {id:6,keep:true, t:'Pro Person sind ein Koffer und ein Handgepäckstück erlaubt; Fahrräder müssen separat reserviert werden.',r:'Keep. She asked about packing.'},
+ {id:7,keep:false,t:'Die Liegewagen sind mit einem hellgrünen Stoff bezogen, der aus recycelten Flaschen hergestellt wird.',r:'Cut. Interesting, but it changes nothing about booking or packing.'},
+ {id:8,keep:true, t:'Im Zug gibt es kein Restaurant, aber ein Frühstück kann bis 20 Uhr am Vortag vorbestellt werden.',r:'Keep. No restaurant on board, so she needs to know about the breakfast deadline.'},
+ {id:9,keep:false,t:'Für Gruppen ab 10 Personen gilt ein eigenes Buchungsformular.',r:'Cut. True, but Maya is not booking for ten people. Relevant to someone, not to her.'},
+ {id:10,keep:false,t:'Bitte beachten Sie unsere Datenschutzhinweise unter nachtlinie.example/datenschutz.',r:'Cut. Legal boilerplate.'}
+];
+
+const STEPS=[
+ {id:'r1',phase:'read',tool:'R1',kind:'mcq',doc:'skim',max:100,
+  q:'Skim it',
+  ask:'Twenty seconds. Only the title and the first sentence of each paragraph are readable. What is this text mainly about?',
+  opts:[
+   {t:'Night trains are making a comeback, but their future depends on money.',ok:1,why:'Title plus opening lines: a comeback, a reason for it, a fragile revival, passengers still booking.'},
+   {t:'Night trains are popular again, but most travellers still find flying faster and cheaper.',why:'Flying is named as a reason for the comeback. Nothing in the opening lines says it is faster or cheaper.'},
+   {t:'Night trains are dying out because young people prefer flying.',why:'"Relic" describes how the train looked for years. The last opening line says passengers keep booking, so it is not dying out.'}],
+  expl:'Gist = comeback (1), why people like it (2), money trouble (3), still selling out (4). You got that without reading a full paragraph.'},
+ {id:'r2',phase:'read',tool:'R2',kind:'tap',doc:'sprint',sprint:true,max:100,answer:14,
+  q:'Scan it',
+  ask:'You are hunting a time frame: how far ahead did the Prague–Vienna sleeper sell out last summer? Press Go, then tap the sentence. Fifteen seconds for full marks.',
+  expl:'You only needed to sweep for a number word and "sold out". Nothing else in the text had to be read.'},
+ {id:'r3',phase:'read',tool:'R3',kind:'mcq',doc:'read',max:100,
+  q:'Crack the word',
+  ask:'In sentence 1, what does "relic" mean?',
+  opts:[
+   {t:'Something old-fashioned that was fading away.',ok:1,why:'Clues: routes were cut "one after another", and now they are "coming back". The train had been disappearing.'},
+   {t:'Something rare and valuable, like a treasure.',why:'A relic can be treasured, but sentences 2 and 3 are about routes being cut. That points to outdated, not valuable.'},
+   {t:'Something expensive that few people can afford.',why:'Cost only appears in paragraph 3. Near the word, the clues are about routes being cut.'}],
+  expl:'Read one sentence either side. The surrounding clues rarely let you down.'},
+ {id:'r4',phase:'read',tool:'R4',kind:'mcq',doc:'read',max:100,
+  q:'Follow the pointer',
+  ask:'In sentence 12, "the same" means…',
+  opts:[
+   {t:'Public money (subsidies).',ok:1,why:'Look back one sentence: critics say the routes will not last "without public money". Roads and airports get subsidies; trains deserve "the same".'},
+   {t:'Roads and airports.',why:'They are who gets the money. "The same" is what trains deserve in return.'},
+   {t:'Full trains.',why:'Full trains appear two sentences earlier, and nobody subsidises "full trains".'}],
+  expl:'Reference words point back, usually to the nearest thing that fits grammatically and logically.'},
+ {id:'t1',phase:'read',tool:'R5',kind:'tfng',doc:'read',max:100,key:'T',ev:7,
+  stmt:'Lena Hoffmann sees the journey as part of the holiday.',
+  expl:'Sentence 7 says it directly. You can point to the line, so the answer is TRUE.'},
+ {id:'t2',phase:'read',tool:'R5',kind:'tfng',doc:'read',max:100,key:'NG',ev:null,
+  stmt:'Sleeper trains are cheaper to run than aeroplanes.',
+  expl:'The text says berths cost more than seats and that operators struggle, but it never compares trains with aeroplanes. NOT GIVEN means the text is silent, whatever you know yourself.'},
+ {id:'t3',phase:'read',tool:'R5',kind:'tfng',doc:'read',max:100,key:'F',ev:10,
+  stmt:'Every operator makes a profit on its night trains.',
+  expl:'Sentence 10: some operators "struggle to cover their costs, even with full trains". One small word, "every", makes the statement FALSE.'},
+
+ {id:'m1',phase:'med',tool:'M1',kind:'mcq',doc:'task',max:100,
+  q:'Task first',
+  ask:'Before you touch the German: what is your plan?',
+  opts:[
+   {t:'Translate everything, then delete what Maya will not need.',why:'Translating first wastes time and drags German sentence shapes into your English. Decide what is needed before you write.'},
+   {t:'Pick out what Maya needs to book and pack, and tell her in my own words.',ok:1,why:'Reader: Maya, a friend. Purpose: book and pack. Form: a short, friendly message.'},
+   {t:'Summarise the whole notice in three sentences.',why:'A summary keeps everything in proportion. Maya asked for the useful bits only. Select first, shrink second.'}],
+  expl:'Reader, purpose, form. Everything that follows is decided by these three.'},
+ {id:'sel',phase:'med',tool:'M2',kind:'select',doc:'notice-sel',max:100,
+  q:'Select',
+  ask:'Tap every piece of the notice that Maya needs. Leave out the rest. Then press Check.',
+  expl:'Five were useful and five were not. Notice the trap: the group-booking line is true and useful to somebody, just not to Maya.'},
+ {id:'p1',phase:'med',tool:'M3',kind:'mcq',doc:'notice-hl',hl:3,max:100,
+  q:'Own words',
+  ask:'Which English version works best in a message to Maya?',
+  de:'Ein Liegewagenplatz kostet ab 59 Euro; Reisende unter 26 Jahren bekommen 20 Prozent Ermäßigung.',
+  opts:[
+   {t:'A couchette bed starts at €59, and if you’re under 26 you get 20% off.',ok:1,why:'Same information, natural English, friendly register.'},
+   {t:'A couchette bed starts at €59, and young people get a discount.',why:'Lost information. "Under 26" and "20%" are what let Maya work out her own price.'},
+   {t:'A place in a couchette carriage costs from 59 euros; travellers under 26 years old receive a 20 percent reduction.',why:'Accurate but stiff and German-shaped. It reads like the notice, not like a friend.'}],
+  expl:'Own words means same facts, English shape. Watch the false friends: "bekommen" means get, not become, and "Liegewagen" is a couchette, not a "lying car".'},
+ {id:'p2',phase:'med',tool:'M3',kind:'mcq',doc:'notice-hl',hl:5,max:100,
+  q:'Own words',
+  ask:'Same job, next sentence. Which version works best?',
+  de:'Tickets gibt es nur online oder in der App; im Sommer sind die Plätze oft schon Wochen im Voraus ausgebucht.',
+  opts:[
+   {t:'Book online or in the app. In summer it often sells out weeks ahead, so don’t leave it late.',ok:1,why:'Every fact is there, in the order Maya will act on them.'},
+   {t:'You can book online, in the app or at the station, but book early in summer.',why:'Changed the facts. The notice says online or app only.'},
+   {t:'Book early in summer, because tickets sell out.',why:'Lost information: where to book, and how far ahead "sold out" happens.'}],
+  expl:'A verb phrase like "sell out" beats a literal copy of "ausgebucht sein".'},
+ {id:'p3',phase:'med',tool:'M3',kind:'mcq',doc:'notice-hl',hl:6,max:100,
+  q:'Own words',
+  ask:'Last one. Which version works best?',
+  de:'Pro Person sind ein Koffer und ein Handgepäckstück erlaubt; Fahrräder müssen separat reserviert werden.',
+  opts:[
+   {t:'You can bring one suitcase and one carry-on bag each. Bikes need their own reservation.',ok:1,why:'Accurate, light and friendly. "Carry-on" is what English speakers say.'},
+   {t:'You can bring one suitcase and one carry-on bag in total. Bikes need their own reservation.',why:'Changed the facts. "Pro Person" means each, not in total.'},
+   {t:'One person is allowed one suitcase and one piece of hand luggage; bicycles must be separately reserved.',why:'Close to the German sentence and stiff. Fine for a rule book, wrong for a friend.'}],
+  expl:'Three sentences, three ways of going wrong: change it, lose it, copy it.'},
+ {id:'reg',phase:'med',tool:'M4',kind:'mcq',doc:'task',max:100,
+  q:'Re-shape',
+  ask:'Which opening fits a message to a friend?',
+  opts:[
+   {t:'Dear Maya, please find below a summary of the notice.',why:'A letter to a ministry, not a message to a friend.'},
+   {t:'Hi Maya! Quick rundown of the night train:',ok:1,why:'Friendly, short, and it promises exactly what follows.'},
+   {t:'Hey Maya!! Night trains are literally the best thing ever, so here is EVERYTHING!!',why:'Too much. The enthusiasm is yours, not the notice’s, and Maya asked for the useful bits, not everything.'}],
+  expl:'The same facts in a different tone are a different text. Tone is part of the task.'},
+ {id:'chk',phase:'med',tool:'M5',kind:'mcq',doc:'task',max:100,
+  q:'Check it',
+  ask:'A classmate drafted part of the message to Maya. Which problem fails the check?',
+  de:'Hi Maya! The train leaves Prague at 9.40 pm and gets in at 6.05 am. Tickets start at €29, and I think the company’s family history is really interesting. You get 20% off if you’re under 26.',deLabel:'Classmate’s draft',
+  opts:[
+   {t:'It adds an irrelevant detail and an opinion that is not in the notice.',ok:1,why:'The company history was cut material, and "really interesting" is the writer’s opinion, not Maya’s information.'},
+   {t:'It writes 9.40 pm when the notice says 21:40.',why:'21:40 is 9.40 pm. Converting the format is right; changing the facts would not be.'},
+   {t:'It gives prices in euros instead of converting to pounds.',why:'Keep the source’s currency. Converting would mean inventing a figure.'}],
+  expl:'Check means nothing copied, nothing invented, nothing important missing. Read your own draft against the notice once before you hand it in.'}
+];
+
+let S={screen:'brief',i:0,pts:{},order:{},cur:null};
+const total=()=>Object.values(S.pts).reduce((a,b)=>a+b,0);
+const maxTotal=()=>STEPS.reduce((a,s)=>a+s.max,0);
+function updPts(){$('#pts').textContent=total();}
+
+function renderNav(){
+ const ph=S.screen==='step'?STEPS[S.i].phase:S.screen;
+ const order=['brief','read','med','debrief']; const cur=order.indexOf(ph);
+ const names=[['Briefing','0–3 min'],['Reading','3–10 min'],['Mediation','10–18 min'],['Debrief','18–20 min']];
+ $('#nav').innerHTML=names.map((n,k)=>{
+  let dots='';
+  if(k===1||k===2){const ph2=k===1?'read':'med';dots='<div class="dots">'+STEPS.map((s,j)=>s.phase===ph2?`<span class="${S.pts[s.id]!==undefined?'f':''} ${(S.screen==='step'&&S.i===j)?'c':''}"></span>`:'').join('')+'</div>';}
+  return `<div class="${k===cur?'on':k<cur?'done':''}">${String(k+1).padStart(2,'0')} ${n[0]}<br><span style="opacity:.7">${n[1]}</span>${dots}</div>`;
+ }).join('');
+}
+
+function renderBrief(){
+ S.screen='brief'; renderNav();
+ const card=k=>{const t=TOOLS[k];return `<div class="card tool ${t.deck}"><div class="tab"><span>TOOL ${t.n}</span><span>${t.deck==='r'?'READING':'MEDIATION'}</span></div><div class="body"><h3>${t.name}</h3><p>${t.line}</p></div></div>`;};
+ $('#main').innerHTML=`
+ <section class="brief-hero">
+  <div><h2>Two papers.<br><span class="hl">One kit.</span></h2></div>
+  <div class="card"><div class="sticker">Read me</div>
+   <p>In the exam you will read a text and answer questions, and you will mediate a German text into English. Different tasks, same habit: <b>decide what you are looking for before you start looking.</b></p>
+   <p>Ten tools, five for each paper. You will use every one of them in the next fifteen minutes. Points: 100 for a first-try hit, half for a second try.</p>
+  </div>
+ </section>
+ <div class="deck"><span class="mono">Deck A</span><h3>Reading kit</h3></div>
+ <div class="bento">${['R1','R2','R3','R4','R5'].map(card).join('')}</div>
+ <div class="deck"><span class="mono">Deck B</span><h3>Mediation kit</h3></div>
+ <div class="bento">${['M1','M2','M3','M4','M5'].map(card).join('')}</div>
+ <div style="margin:28px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+  <button class="go" id="start">Let’s go</button>
+  <span class="mono">Pairs or solo. About 20 minutes.</span>
+ </div>
+ <details class="teach"><summary>Teacher notes (close before projecting)</summary>
+  <ul>
+   <li><b>Pacing:</b> briefing 3 min (read the cards aloud, ask which tools they already use), reading 7 min, mediation 8 min, debrief 2 min. The tab labels show the suggested minutes.</li>
+   <li><b>Setup:</b> one iPad per pair works best; the talk between partners is where the strategy language happens.</li>
+   <li><b>Scoring:</b> 100 first try, 50 second try, 0 after that. The scan step gives 100 for a first-try hit within 15 seconds and 75 after. The debrief shows how each tool went as a prompt for conversation; most tools have one question, so it is not a diagnosis.</li>
+   <li><b>No writing task:</b> the game stops at selecting, rephrasing and checking. Set Maya’s message as homework or for the next lesson, and have them name the tool before each sentence.</li>
+   <li><b>Follow-up:</b> hand out a real mediation task and have them name the tool before each step.</li>
+  </ul>
+ </details>`;
+ $('#start').onclick=()=>{S.i=0;renderStep();};
+}
+
+function readDoc(mode,tapOn){
+ let h=`<div class="doc ${tapOn?'tap':''}" id="doc"><div class="mono" style="margin-bottom:6px">Feature / Travel</div><h2>${RT.title}</h2>`;
+ RT.paras.forEach((p,pi)=>{
+  h+='<p><span class="pno">¶'+(pi+1)+'</span>'+p.map((n,k)=>`<span class="sent ${(mode==='hide'||(mode==='skim'&&k>0))?'blur':''}" data-s="${n}"><span class="sn">${n}</span>${RT.s[n]}</span> `).join('')+'</p>';
+ });
+ h+='<div class="folio mono"><span>Fig. 02</span><span>14 sentences</span></div></div>';
+ return h;
+}
+function noticeDoc(mode,hl){
+ let h=`<div class="doc de" id="doc"><div class="mono" style="margin-bottom:6px">Aushang / Notice</div><h2>NachtLinie Wien–Prag</h2><div class="mono" style="margin:-4px 0 8px">Das Wichtigste für Ihre Reise</div>`;
+ GN.forEach(g=>{
+  h+=`<button class="seg ${hl===g.id?'hlx':''}" data-g="${g.id}" ${mode==='sel'?'':'disabled style="cursor:default"'}><span class="n">${String(g.id).padStart(2,'0')}</span><span class="t">${g.t}</span><span class="r">${g.r}</span></button>`;
+ });
+ h+='<div class="folio mono"><span>Fig. 03</span><span>10 Abschnitte</span></div></div>';
+ return h;
+}
+function taskDoc(){
+ return `<div class="doc"><div class="mono" style="margin-bottom:6px">Mission brief</div><h2>Help Maya</h2>
+ <div class="msg"><div class="from">Message from Maya, 16</div>Hi! I want to take the night train from Prague to Vienna, but the notice is all in German. Can you tell me what I need to know to book and pack? Only the useful stuff, please!</div>
+ <p style="margin-top:12px;font-size:16px">Maya is visiting from Manchester and does not read German. You will answer in English, as a short message.</p>
+ <div class="folio mono"><span>Reader: Maya</span><span>Form: short message</span></div></div>`;
+}
+
+function shuffled(st){
+ if(!S.order[st.id]){const a=st.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}S.order[st.id]=a;}
+ return S.order[st.id];
+}
+function renderStep(){
+ S.screen='step'; const st=STEPS[S.i]; if(S.cur&&S.cur.iv)clearInterval(S.cur.iv); S.cur={att:0,done:false,stage:1,base:0,sel:new Set()};
+ renderNav();
+ const tl=TOOLS[st.tool];
+ const first=S.i===0||STEPS[S.i-1].phase!==st.phase;
+ const mission=first?`<span class="mission mono">${st.phase==='read'?'Mission A / Reading':'Mission B / Mediation'}</span>`:`<span class="mono">${st.phase==='read'?'Mission A':'Mission B'}</span>`;
+ let body='';
+ if(st.kind==='mcq'){
+  const ord=shuffled(st);
+  body=(st.de?`<div class="quote"><span class="mono">${st.deLabel||'German source'}</span>${st.de}</div>`:'')+
+   `<div class="opts" id="opts">${ord.map((oi,k)=>`<button class="opt" data-o="${oi}"><span class="k">${'ABC'[k]}</span><span class="t">${st.opts[oi].t}</span><span class="why">${st.opts[oi].why}</span></button>`).join('')}</div>`;
+ } else if(st.kind==='tfng'){
+  body=`<div class="stmt">${st.stmt}</div><div class="tf" id="tf"><button class="opt" data-c="T">True</button><button class="opt" data-c="F">False</button><button class="opt" data-c="NG">Not given</button></div><p class="mono" id="hint" style="margin:10px 0 0"></p>`;
+ } else if(st.kind==='tap'){
+  body=`<div class="sprint"><button class="check" id="go">Go</button><div class="spbar" id="spb"><i id="spf"></i></div><b id="spt">15</b></div><p class="mono" style="margin:8px 0 0">The text stays hidden until you press Go.</p>`;
+ } else if(st.kind==='select'){
+  body=`<div class="counter"><span id="cnt">0</span> chosen</div><button class="check" id="chk" disabled>Check</button>`;
+ }
+ const left=`<div class="card q">
+   <div class="eyebrow mono">${mission}<span>Step ${S.i+1} / ${STEPS.length}</span></div>
+   <div class="toolnote"><span class="n">${tl.n}</span><span><b class="mono">${tl.name}</b><div class="line">${tl.line}</div></span></div>
+   <h2>${st.q||'Prove it'}</h2>
+   ${st.ask?`<p class="ask">${st.ask}</p>`:''}
+   ${body}
+   <div class="fb" id="fb"><b>Why</b><span id="fbt"></span></div>
+   <button class="next" id="next">${S.i===STEPS.length-1?'Finish mission':'Next'}</button>
+ </div>`;
+ let right='';
+ if(st.doc==='sprint') right=readDoc('hide',false);
+ else if(st.doc==='skim') right=readDoc('skim',false);
+ else if(st.doc==='read') right=readDoc('read',false);
+ else if(st.doc==='task') right=taskDoc();
+ else if(st.doc==='notice-sel') right=noticeDoc('sel');
+ else if(st.doc==='notice-hl') right=noticeDoc('hl',st.hl);
+ $('#main').innerHTML=`<div class="stage">${left}<div>${right}</div></div>`;
+ window.scrollTo({top:0});
+ bindStep(st);
+}
+
+function award(st,p){S.pts[st.id]=p;updPts();}
+function finish(st,msg){
+ S.cur.done=true;clearInterval(S.cur.iv);
+ const fb=$('#fb');fb.classList.add('on');$('#fbt').textContent=msg||st.expl;
+ $('#next').classList.add('on');
+ if(st.doc==='skim') $$('.sent.blur').forEach(e=>e.classList.remove('blur'));
+ $$('.doc').forEach(d=>d.classList.remove('tap'));
+ renderNav();
+}
+function evMark(n,cls){const e=$(`.sent[data-s="${n}"]`);if(e)e.classList.add(cls);}
+
+function bindStep(st){
+ $('#next').onclick=()=>{ if(S.i<STEPS.length-1){S.i++;renderStep();}else renderDebrief(); };
+ if(st.kind==='mcq'){
+  $('#opts').onclick=e=>{
+   const b=e.target.closest('.opt'); if(!b||S.cur.done||b.disabled) return;
+   const o=st.opts[+b.dataset.o]; S.cur.att++;
+   if(o.ok){
+    b.classList.add('good'); award(st,S.cur.att===1?st.max:S.cur.att===2?Math.round(st.max/2):0);
+    $('#opts').classList.add('reveal'); finish(st);
+    $$('.opt',$('#opts')).forEach(x=>x.disabled=true);
+   } else {
+    b.classList.add('bad','shake'); b.disabled=true;
+    if(S.cur.att>=2){
+     const g=$$('.opt',$('#opts')).find(x=>st.opts[+x.dataset.o].ok);g.classList.add('good');
+     award(st,0);$('#opts').classList.add('reveal');finish(st);$$('.opt',$('#opts')).forEach(x=>x.disabled=true);
+    }
+   }
+  };
+ }
+ if(st.kind==='tap'){
+  $('#go').onclick=()=>{
+   if(S.cur.started) return; S.cur.started=true; $('#go').disabled=true;
+   $$('.sent.blur').forEach(e=>e.classList.remove('blur')); $('#doc').classList.add('tap');
+   let t=15; const f=$('#spf'); f.style.transition='width 15s linear';
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width='0%';}));
+   S.cur.iv=setInterval(()=>{t--;$('#spt').textContent=Math.max(t,0);if(t<=0){clearInterval(S.cur.iv);S.cur.late=true;$('#spb').classList.add('late');}},1000);
+  };
+  $('#doc').onclick=e=>{
+   const s=e.target.closest('.sent'); if(!s||S.cur.done||!S.cur.started) return; const n=+s.dataset.s;
+   S.cur.att++;
+   if(n===st.answer){s.classList.add('ev');const late=S.cur.late&&S.cur.att===1;award(st,S.cur.att===1?(late?75:st.max):S.cur.att===2?Math.round(st.max/2):0);finish(st,st.expl+(late?' Right line, but after the 15 seconds, so 75 points.':''));}
+   else{s.classList.add('no','shake'); if(S.cur.att>=2){evMark(st.answer,'ev');award(st,0);finish(st);}else{const f=$('#fb');f.classList.add('on');$('#fbt').textContent='Not that one. What are you hunting for? A number of weeks, and the words "sold out".';}}
+  };
+ }
+ if(st.kind==='tfng'){
+  $('#tf').onclick=e=>{
+   const b=e.target.closest('.opt'); if(!b||S.cur.done||S.cur.stage!==1) return; const c=b.dataset.c;
+   if(c===st.key){
+    S.cur.base=S.cur.att===0?60:30; b.classList.add('good');
+    $$('.opt',$('#tf')).forEach(x=>x.disabled=true);
+    if(st.key==='NG'){award(st,S.cur.base+40);finish(st);}
+    else{S.cur.stage=2;$('#hint').textContent='Now prove it: tap the line in the text that settles it.';$('#doc').classList.add('tap');
+     $('#doc').onclick=ev=>{const s=ev.target.closest('.sent');if(!s||S.cur.done)return;const n=+s.dataset.s;
+      if(n===st.ev){s.classList.add('ev');award(st,S.cur.base+40);}else{s.classList.add('no','shake');evMark(st.ev,'ev');award(st,S.cur.base);}
+      $('#hint').textContent='';finish(st);};}
+   } else {
+    S.cur.att++; b.classList.add('bad','shake'); b.disabled=true;
+    if(S.cur.att>=2){
+     const g=$$('.opt',$('#tf')).find(x=>x.dataset.c===st.key);g.classList.add('good');
+     $$('.opt',$('#tf')).forEach(x=>x.disabled=true);if(st.ev)evMark(st.ev,'ev');award(st,0);finish(st);
+    } else $('#hint').textContent='Not quite. Find the line that speaks to this, or check that there is none.';
+   }
+  };
+ }
+ if(st.kind==='select'){
+  const upd=()=>{$('#cnt').textContent=S.cur.sel.size;$('#chk').disabled=S.cur.sel.size<1;};
+  $('#doc').onclick=e=>{
+   const b=e.target.closest('.seg'); if(!b||S.cur.done) return; const id=+b.dataset.g;
+   if(S.cur.sel.has(id)){S.cur.sel.delete(id);b.classList.remove('pick');}
+   else{S.cur.sel.add(id);b.classList.add('pick');}
+   upd();
+  };
+  $('#chk').onclick=()=>{
+   if(S.cur.done) return; let good=0;
+   GN.forEach(g=>{const picked=S.cur.sel.has(g.id);const ok=picked===g.keep;if(ok)good++;
+    const b=$(`.seg[data-g="${g.id}"]`);b.classList.remove('pick');b.disabled=true;b.classList.add('rev');
+    if(!ok||g.keep)b.classList.add(ok?'k-ok':(g.keep?'k-miss':'k-bad'));
+    b.querySelector('.r').textContent=(ok?'✓ ':'✗ ')+g.r;});
+   award(st,good*10);$('#chk').disabled=true;
+   finish(st,`${good} of 10 decisions right. ${st.expl}`);
+  };
+ }
+}
+
+function renderDebrief(){
+ S.screen='debrief';
+ renderNav();
+ const T=total(),M=maxTotal(),pct=T/M;
+ const rank=pct>=.85?'Exam-ready':pct>=.65?'Strategist':pct>=.4?'Sharp-eyed':'Rookie reader';
+ const kit=Object.keys(TOOLS).map(k=>{const t=TOOLS[k];const dots=STEPS.filter(x=>x.tool===k).map(x=>{const r=(S.pts[x.id]||0)/x.max;return `<i class="${r>=.9?'f':r>=.4?'h':'e'}"></i>`;}).join('');
+  return `<div class="kc ${t.deck}"><span class="mono">${t.n}</span><span class="nm">${t.name}</span><span class="dd">${dots}</span></div>`;}).join('');
+ $('#main').innerHTML=`
+ <section class="score-grid">
+  <div class="card sg-a"><div class="mono">Final score</div><div class="big">${T}</div><div class="mono">out of ${M}</div><div class="rank">${rank}</div></div>
+  <div class="card sg-b"><div class="deck" style="margin-top:0;border:0;padding:0"><h3>Your kit</h3></div><div class="kit">${kit}</div>
+   <div class="legend mono"><span class="dd"><i class="f"></i>first try</span><span class="dd"><i class="h"></i>second try or late</span><span class="dd"><i class="e"></i>missed</span></div>
+   <p class="note">One to three questions per tool, so use this as something to talk about with your partner, not as a verdict.</p></div>
+  <div class="card sg-c"><div class="deck" style="margin:0 0 10px;border:0;padding:0"><h3>Same moves, two papers</h3></div>
+   <div class="tw"><table><thead><tr><th></th><th>Reading</th><th>Mediation</th></tr></thead><tbody>
+   <tr><td>First move</td><td>Read the task, then skim for the gist.</td><td>Name the reader, the purpose and the form.</td></tr>
+   <tr><td>Core skill</td><td>Find it, then prove it with a line.</td><td>Select, then rebuild in your own words.</td></tr>
+   <tr><td>Biggest trap</td><td>Answering from what you know instead of what the text says.</td><td>Translating word for word.</td></tr>
+   <tr><td>Never</td><td>Guess without a line to point to.</td><td>Copy sentences or add your own opinion.</td></tr>
+   </tbody></table></div>
+   <div style="margin-top:16px"><button class="go" id="again">Play again</button></div>
+  </div>
+ </section>`;
+ $('#again').onclick=()=>{S={screen:'brief',i:0,pts:{},order:{},cur:null};updPts();renderBrief();};
+ window.scrollTo({top:0});
+}
+
+(function(){const h=$('.mast h1');h.setAttribute('aria-label','Field Kit');
+ h.innerHTML='FIELD KIT'.split('').map((c,i)=>c===' '?'<b class="gap"></b>':`<i class="rn r${i%7}" aria-hidden="true">${c}</i>`).join('');})();
+renderBrief();
+</script>
+</body>
+</html>
